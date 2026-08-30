@@ -81,7 +81,7 @@ export const progressSchema = z.object({
 
 export const entitlementSchema = z.object({
   plan_id: z.enum(['free', 'plus', 'pro']),
-  status: z.enum(['active', 'trialing', 'grace_period', 'expired', 'cancelled']),
+  status: z.enum(['active', 'trialing', 'grace_period', 'account_hold', 'canceled']),
   current_period_end: z.string(),
   ai_credits_remaining: z.number().int().nonnegative(),
   store_product_id: z.string().nullable(),

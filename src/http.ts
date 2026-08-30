@@ -53,42 +53,41 @@ export class SafeHttpClient {
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), this.options.timeoutMs);
-    let response: Response;
     try {
-      response = await this.fetchFn(url, {
+      const response = await this.fetchFn(url, {
         method,
         headers,
         ...(serializedBody === undefined ? {} : { body: serializedBody }),
         signal: controller.signal,
       });
+      const contentLength = response.headers.get('content-length');
+      if (contentLength && Number(contentLength) > this.options.maxResponseBytes) {
+        throw new QaError('response_too_large');
+      }
+      const text = await response.text();
+      if (Buffer.byteLength(text, 'utf8') > this.options.maxResponseBytes) {
+        throw new QaError('response_too_large');
+      }
+      if (!response.ok) {
+        throw new QaError(statusCode(response.status), {
+          status: response.status,
+          retryable: response.status === 408 || response.status === 429 || response.status >= 500,
+        });
+      }
+      if (!text) return undefined as T;
+      try {
+        return JSON.parse(text) as T;
+      } catch {
+        throw new QaError('invalid_json_response');
+      }
     } catch (error) {
-      clearTimeout(timeout);
+      if (error instanceof QaError) throw error;
       if (error instanceof DOMException && error.name === 'AbortError') {
         throw new QaError('api_timeout', { retryable: true });
       }
       throw new QaError('api_unreachable', { retryable: true });
-    }
-    clearTimeout(timeout);
-
-    const contentLength = response.headers.get('content-length');
-    if (contentLength && Number(contentLength) > this.options.maxResponseBytes) {
-      throw new QaError('response_too_large');
-    }
-    const text = await response.text();
-    if (Buffer.byteLength(text, 'utf8') > this.options.maxResponseBytes) {
-      throw new QaError('response_too_large');
-    }
-    if (!response.ok) {
-      throw new QaError(statusCode(response.status), {
-        status: response.status,
-        retryable: response.status === 408 || response.status === 429 || response.status >= 500,
-      });
-    }
-    if (!text) return undefined as T;
-    try {
-      return JSON.parse(text) as T;
-    } catch {
-      throw new QaError('invalid_json_response');
+    } finally {
+      clearTimeout(timeout);
     }
   }
 }

@@ -20,7 +20,7 @@ const resetArgs = z.object({ user_id: z.string().uuid(), confirm: z.literal('RES
 const subscriptionArgs = z.object({
   user_id: z.string().uuid(),
   plan_id: z.enum(['free', 'plus', 'pro']),
-  status: z.enum(['active', 'trialing', 'grace_period', 'expired', 'cancelled']),
+  status: z.enum(['active', 'trialing', 'grace_period', 'account_hold', 'canceled']),
   confirm: z.literal('SET_TEST_SUBSCRIPTION'),
 }).strict();
 const seedArgs = z.object({
@@ -96,7 +96,7 @@ const TOOL_INPUTS = {
     properties: {
       user_id: { type: 'string', format: 'uuid' },
       plan_id: { type: 'string', enum: ['free', 'plus', 'pro'] },
-      status: { type: 'string', enum: ['active', 'trialing', 'grace_period', 'expired', 'cancelled'] },
+      status: { type: 'string', enum: ['active', 'trialing', 'grace_period', 'account_hold', 'canceled'] },
       confirm: { type: 'string', const: 'SET_TEST_SUBSCRIPTION' },
     },
     additionalProperties: false,
