@@ -1,0 +1,26 @@
+{
+  "schema_version": "hugomemo-android-qa-v1",
+  "package_name": "com.hugobrain.hugomemo",
+  "android_mcp_server": "android_emulator_1",
+  "emulator_serial": "emulator-5554",
+  "product_root_hint": "../hugomemo",
+  "status_command": "bash ../hugomemo/scripts/qa-up.sh --status",
+  "ui_ownership": "Android MCP only",
+  "server_truth_tools": [
+    "qa_get_current_session",
+    "qa_get_current_round",
+    "qa_get_attempts",
+    "qa_get_round_detail",
+    "qa_get_skill_ratings",
+    "qa_get_memory_score",
+    "qa_get_entitlement",
+    "qa_get_usage",
+    "qa_get_sync_status"
+  ],
+  "game_routes": {
+    "link": "game-associative-screen",
+    "mask": "game-visuospatial-screen",
+    "math": "game-working-memory-screen",
+    "logic": "game-logical-memory-screen"
+  }
+}

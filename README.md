@@ -38,6 +38,9 @@ MCP client's process environment rather than in a checked-in config file.
 Configure this server beside the existing serial-pinned Android MCP. Do not expose duplicate UI
 actions from this server; it is an application-truth server.
 
+The checked-in, secret-free Hugomemo profile is `config/hugomemo-profile.json`; it is the single
+place for the package, serial ownership, status command, and route markers.
+
 ```json
 {
   "mcpServers": {
