@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { parseContract, todaySchema } from './contracts.js';
+import { entitlementSchema, parseContract, todaySchema } from './contracts.js';
 import { QaError } from './errors.js';
 
 const today = {
@@ -29,4 +29,15 @@ test('fails closed on an invalid Today contract', () => {
     () => parseContract(todaySchema, { ...today, rounds_completed: -1 }),
     (error: unknown) => error instanceof QaError && error.code === 'contract_invalid',
   );
+});
+
+test('tracks the product subscription vocabulary exactly', () => {
+  const base = {
+    plan_id: 'free',
+    current_period_end: '2099-01-01T00:00:00Z',
+    ai_credits_remaining: 0,
+    store_product_id: null,
+  };
+  assert.equal(parseContract(entitlementSchema, { ...base, status: 'account_hold' }).status, 'account_hold');
+  assert.equal(parseContract(entitlementSchema, { ...base, status: 'canceled' }).status, 'canceled');
 });
