@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hugomemo-qa": {
+      "command": "node",
+      "args": ["/absolute/path/to/Android_tester_qc_mcp_app/dist/index.js"],
+      "env": {
+        "HUGOMEMO_API_URL": "http://127.0.0.1:3000",
+        "HUGOMEMO_QA_ENV": "development"
+      }
+    }
+  }
+}

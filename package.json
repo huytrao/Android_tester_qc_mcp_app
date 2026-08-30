@@ -1,0 +1,31 @@
+{
+  "name": "android-tester-qc-mcp-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone, fail-closed Hugomemo application-truth MCP server for Android QA.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "doctor": "tsx src/doctor.ts",
+    "test": "node --import tsx --test 'src/**/*.test.ts'",
+    "lint": "eslint .",
+    "check": "npm run test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "zod": "4.5.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.10.2",
+    "eslint": "^10.8.0",
+    "tsx": "^4.23.13",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.65.0"
+  }
+}
